@@ -109,3 +109,150 @@ ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8
 ```
 
+#### Stored Procedure code
+
+* sp_addComment
+```mysql
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_addComment`(
+		in p_contents varchar(255),
+        in p_desk int,
+        in p_writer int
+)
+BEGIN
+	insert into deskComment(
+       comment_contents,
+    comment_date,
+    desk_id ,
+    writer_id
+    )
+    values
+    (
+        p_contents,
+       now(),
+        p_desk,
+        p_writer
+    );
+
+END
+```
+
+* sp_addDesk
+```mysql
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_addDesk`(
+	IN p_title varchar(255),
+    IN p_file_path varchar(255),
+    IN p_owner_id int
+)
+begin	
+	insert into nextDesk(
+		desk_title,
+        desk_file_path,
+        desk_upload_date,
+        owner_id
+	)
+    values(
+		p_title,
+        p_file_path,
+        now(),
+        p_owner_id
+    );
+END
+```
+
+* sp_addReply
+```mysql
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_addReply`(
+in p_owner_id int,
+in p_contents varchar(255),
+in p_deskComment_id int
+)
+BEGIN
+	insert commentReply(
+		reply_contents,
+		deskComment_comment_id,
+		nextPerson_person_id
+	)
+    values(
+		p_contents,
+		p_deskComment_id,
+		p_owner_id
+	);
+
+END
+```
+* sp_createUser
+```mysql
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_createUser`(
+	in p_name varchar(255),
+    in p_nickname varchar(255),
+    in p_password varchar(255)
+)
+BEGIN
+	if(select exists (select 1 from nextPerson where person_nickname = p_nickname)) 
+		then select 'That Nickname Exists !!'; 
+    else 
+		insert into nextPerson
+        (
+			person_name,
+            person_nickname,
+            person_password
+		)
+        values
+        (
+			p_name,
+            p_nickname,
+            p_password
+		);
+        
+	end if;
+END
+```
+
+* sp_getCommentByDesk
+```mysql
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_getCommentByDesk`(
+	in p_desk_id int
+)
+BEGIN
+	select * from deskComment as dc where dc.desk_id = p_desk_id; 
+END
+```
+
+* sp_getDesk
+```mysql
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_getDesk`()
+BEGIN
+	select * from nextDesk;
+END
+```
+
+* sp_getReplyByComment
+```mysql
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_getReplyByComment`(
+	in p_desk_id int
+)
+BEGIN
+	select * from deskComment as dc where dc.desk_id = p_desk_id; 
+END
+```
+
+* sp_getUserNickName
+```mysql
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_getUserNickName`(
+	IN p_owner_id int
+)
+BEGIN
+	select person_nickname from nextPerson as np where np.person_id = p_owner_id;
+END
+```
+
+* sp_validateLogin
+```mysql
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_validateLogin`(
+in p_nickname varchar(20)
+)
+BEGIN
+	select * from nextPerson as up where up.person_nickname = p_nickname;
+
+END
+```
