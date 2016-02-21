@@ -7,6 +7,12 @@
 
 #### CREATE code
 
+* Create Database
+
+```mysql
+CREATE DATABASE dbDeskProject;
+```
+
 * nextPerson
 ```mysql
 CREATE TABLE IF NOT EXISTS `dbDeskProject`.`nextPerson` (
