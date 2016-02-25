@@ -9,6 +9,17 @@ flask 어플리케이션에서 페이스 북 로그인을 사용하려면, 페�
 
 여기서 2번을 쉽게 처리해주는 라이브러리가 몇개 있는데,
 1) OAuth 의 API 를 그대로 사용해서 구현.
+```python
+facebook = oauth.remote_app('facebook',
+    base_url='https://graph.facebook.com/',
+    request_token_url=None,
+    access_token_url='/oauth/access_token',
+    authorize_url='https://www.facebook.com/dialog/oauth',
+    consumer_key=FACEBOOK_APP_ID,
+    consumer_secret=FACEBOOK_APP_SECRET,
+    request_token_params={'scope': 'email'}
+)
+```
 
 2) flask-social 라이브러리
  - 구글 검색에 첫번째로 나오는걸 봐서 가장 대중적인 방법인듯.
@@ -16,6 +27,8 @@ flask 어플리케이션에서 페이스 북 로그인을 사용하려면, 페�
 
 3) authomatic 라이브러리
  - 깃헙에서 포크해서 받으면 됨. 특별히 나른 라이브러리 안써도 됨.
- - 근데 ㅋㅋ 라이브러리 크기가 우리 프로젝트 보다 더큼
+ - 라이브러리 크기가 우리 프로젝트 보다 훨씬 클듯.. ㅠ
+
+4) 
 
 어느걸로 할까.
