@@ -10,6 +10,11 @@ flask 어플리케이션에서 페이스 북 로그인을 사용하려면, 페�
 여기서 2번을 쉽게 처리해주는 라이브러리가 몇개 있는데,   
 1) OAuth 의 API 를 그대로 사용해서 구현.
 ```python
+FACEBOOK_APP_ID = '000000000000000'
+FACEBOOK_APP_SECRET = '0a0b0c00000000000000000000x0y0z0'
+
+oauth = OAuth()
+
 facebook = oauth.remote_app('facebook',
     base_url='https://graph.facebook.com/',
     request_token_url=None,
@@ -17,7 +22,7 @@ facebook = oauth.remote_app('facebook',
     authorize_url='https://www.facebook.com/dialog/oauth',
     consumer_key=FACEBOOK_APP_ID,
     consumer_secret=FACEBOOK_APP_SECRET,
-    request_token_params={'scope': 'email'}
+    request_token_params={'scope': ('email, ')}
 )
 ```
 
